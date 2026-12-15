@@ -19,6 +19,15 @@ class QueryResponse(BaseModel):
     response: str
 
 
+@app.get("/")
+async def root():
+    return {
+        "message": "Travel Planner AI is running!",
+        "docs": "/docs",
+        "ask_endpoint": "POST /ask",
+    }
+
+
 @app.post("/ask", response_model=QueryResponse)
 async def ask_agent(request: QueryRequest):
     response = await run_agent_pipeline(query=request.query)
