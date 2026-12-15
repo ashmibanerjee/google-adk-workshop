@@ -195,4 +195,7 @@ cython_debug/
 application_default_credentials.json
 .idea
 .venv/
+.adk/
 my_travel_planner/.env
+slides.md
+
