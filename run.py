@@ -40,7 +40,6 @@ async def call_agent_async(query: str, root_agent: Agent | None = None, session_
             new_message=content,
         ):
             # Key Concept: is_final_response() marks the concluding message for the turn.
-            # Consume the full event stream (avoid breaking early) so ADK 2.x completes cleanly.
             if event.is_final_response():
                 if event.content and event.content.parts:
                     text_parts = [
